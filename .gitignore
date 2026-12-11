@@ -1,0 +1,17 @@
+node_modules/
+dist/
+src-tauri/target/
+sidecar/bin/
+sidecar/obj/
+integration-tests/bin/
+integration-tests/obj/
+src-tauri/binaries/
+**/bin/
+**/obj/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+*.db
+*.log

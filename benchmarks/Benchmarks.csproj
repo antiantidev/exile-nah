@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup><PackageReference Include="xunit" Version="2.9.3" /><ProjectReference Include="..\PoeRedux\PoeRedux.Core\PoeRedux.Core.csproj" /><Compile Include="..\PoeRedux\PoeRedux.Tests\SyntheticGame.cs" Link="SyntheticGame.cs" /><None Include="..\PoeRedux\PoeRedux.Shell\oo2core.dll" Link="oo2core.dll" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+</Project>
