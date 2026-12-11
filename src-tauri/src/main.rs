@@ -110,6 +110,8 @@ fn main() {
     tauri::Builder::default()
         .manage(Job(Mutex::new(None))).manage(ExplorerContext(Mutex::new(None)))
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .plugin(tauri_plugin_process::init())
         .on_window_event(|window, event| {
             if window.label() == "explorer" && matches!(event, tauri::WindowEvent::Destroyed) {
                 let app = window.app_handle().clone();

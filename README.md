@@ -27,3 +27,9 @@ To benchmark apply and restore without modifying an installed game, publish the 
 The mixed-patch planner builds a tree containing only file extensions required by known patch implementations; unfamiliar patch types fall back to the complete LibBundle3 tree. When adding or changing a patch, update its declared requirements and compare the original and filtered patch plans. `dotnet run -c Release --project benchmarks/Benchmarks.csproj -- --compare-plan "<Content.ggpk>"` compares both planners using the representative PoE 2 selection and opens game data read-only; it does not perform Apply or Restore.
 
 The engine incorporates MIT-licensed code; copyright (c) 2026 Gineticus. See `engine/LICENSE` for the full license. Dependencies, including LibGGPK3 and the bundled Oodle DLL, have their own terms which need review before distribution.
+
+## Releases and updates
+
+The About and updates page checks the public GitHub Releases update manifest. Update installers are verified with the embedded public key before installation. Updates are installed only after the user chooses to install them; the application restarts to complete installation.
+
+To publish, set the same new version in `package.json`, `src-tauri/tauri.conf.json`, and `src-tauri/Cargo.toml`, update the lockfiles, and commit the changes. Push a matching `v`-prefixed tag (for example, `v0.2.0`); the release workflow publishes the Windows installer, signature, and `latest.json`. The repository must be public for unauthenticated update checks. Keep the updater private key and password secure: losing them prevents existing installations from trusting future updates. GitHub Actions uses repository secrets `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`. Back up the key outside this repository.

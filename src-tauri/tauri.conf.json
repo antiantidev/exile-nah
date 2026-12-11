@@ -3,7 +3,41 @@
   "productName": "Exile Nah",
   "version": "0.1.0",
   "identifier": "com.exilenah.desktop",
-  "build": { "beforeDevCommand": "npm run dev", "devUrl": "http://localhost:1420", "beforeBuildCommand": "npm run build", "frontendDist": "../dist" },
-  "app": { "windows": [{ "title": "Exile Nah", "width": 1200, "height": 800, "minWidth": 800, "minHeight": 600, "decorations": false }], "security": { "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src ipc: http://ipc.localhost" } },
-  "bundle": { "active": true, "targets": "nsis", "resources": { "binaries/sidecar/": "sidecar/" } }
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Exile Nah",
+        "width": 1200,
+        "height": 800,
+        "minWidth": 800,
+        "minHeight": 600,
+        "decorations": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "nsis",
+    "resources": {
+      "binaries/sidecar/": "sidecar/"
+    },
+    "createUpdaterArtifacts": true
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEYwMzg5RkY3NTI5RjdDRTgKUldUb2ZKOVM5NTg0OEpEb1VnY3Z1dlBSRkcrUXRuczVCcktHVFBpTlJnUXZqWnA2dFVsbmpFQnAK",
+      "endpoints": [
+        "https://github.com/antiantidev/exile-nah/releases/latest/download/latest.json"
+      ]
+    }
+  }
 }
