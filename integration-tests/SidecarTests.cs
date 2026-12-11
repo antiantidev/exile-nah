@@ -1,6 +1,6 @@
 using System.Diagnostics;
 using System.Text.Json.Nodes;
-using PoeRedux.Tests;
+using ExileNah.Tests;
 using Xunit;
 
 public class SidecarTests
@@ -168,14 +168,14 @@ public class SidecarTests
             using var cmd = db.CreateCommand(); cmd.CommandText = "SELECT value FROM meta WHERE key='fingerprint-v2'";
             return (string)cmd.ExecuteScalar()!;
         }
-        Assert.Equal(PoeRedux.Services.GamePathCache.Fingerprint(game.IndexPath), CachedFingerprint());
+        Assert.Equal(ExileNah.Services.GamePathCache.Fingerprint(game.IndexPath), CachedFingerprint());
         var again = Call(game, request.ToJsonString());
         Assert.True((bool)again["ok"]!, again.ToJsonString());
         Assert.Equal(0, (int)again["data"]!["FilesWritten"]!);
         var restore = Call(game, new JsonObject { ["action"] = "restore", ["game"] = "PoE1", ["path"] = game.IndexPath }.ToJsonString());
         Assert.True((bool)restore["ok"]!, restore.ToJsonString());
         Assert.Equal(original, game.ReadAll()[file]);
-        Assert.Equal(PoeRedux.Services.GamePathCache.Fingerprint(game.IndexPath), CachedFingerprint());
+        Assert.Equal(ExileNah.Services.GamePathCache.Fingerprint(game.IndexPath), CachedFingerprint());
     }
 
     [Fact]
@@ -192,7 +192,7 @@ public class SidecarTests
         Assert.Equal(2, (int)apply["data"]!["FilesWritten"]!);
         using var db = new Microsoft.Data.Sqlite.SqliteConnection($"Data Source={cacheFile};Pooling=False"); db.Open();
         using var fingerprint = db.CreateCommand(); fingerprint.CommandText = "SELECT value FROM meta WHERE key='fingerprint-v2'";
-        Assert.Equal(PoeRedux.Services.GamePathCache.Fingerprint(game.IndexPath), (string)fingerprint.ExecuteScalar()!);
+        Assert.Equal(ExileNah.Services.GamePathCache.Fingerprint(game.IndexPath), (string)fingerprint.ExecuteScalar()!);
         using var folder = db.CreateCommand(); folder.CommandText = "SELECT count FROM folders WHERE folder='metadata/particles'";
         Assert.Equal(1L, (long)folder.ExecuteScalar()!);
     }

@@ -1,5 +1,5 @@
 using System.Text.Json;
-using PoeRedux.Services;
+using ExileNah.Services;
 
 // One JSON request and response per line; the session is private to this process.
 internal static class ExplorerServer

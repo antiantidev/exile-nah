@@ -1,16 +1,16 @@
 using System.Diagnostics;
 using System.Text.Json;
-using PoeRedux.Tests;
-using PoeRedux.Models;
-using PoeRedux.Patches;
-using PoeRedux.Services;
+using ExileNah.Tests;
+using ExileNah.Models;
+using ExileNah.Patches;
+using ExileNah.Services;
 using LibBundle3.Nodes;
 
 // A disposable synthetic install and backup. No installed game files are touched.
 if (args.Length == 2 && args[0] == "--fingerprint")
 {
     var clock = Stopwatch.StartNew();
-    var fingerprint = PoeRedux.Services.GamePathCache.Fingerprint(args[1]);
+    var fingerprint = ExileNah.Services.GamePathCache.Fingerprint(args[1]);
     Console.WriteLine($"Index fingerprint computed in {clock.Elapsed.TotalSeconds:F3}s ({fingerprint.Length * 4} bits).");
     return;
 }

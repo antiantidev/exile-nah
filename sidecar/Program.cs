@@ -1,9 +1,9 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using PoeRedux.Data;
-using PoeRedux.Models;
-using PoeRedux.Patches;
-using PoeRedux.Services;
+using ExileNah.Data;
+using ExileNah.Models;
+using ExileNah.Patches;
+using ExileNah.Services;
 
 if (args.Length == 1 && args[0] == "--explorer-server")
 {

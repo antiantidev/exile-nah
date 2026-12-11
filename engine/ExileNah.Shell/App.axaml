@@ -1,0 +1,144 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ExileNah.App"
+             RequestedThemeVariant="Dark">
+
+  <Application.Resources>
+    <ResourceDictionary>
+      <!-- Palette (Graphite): stacked graphite grounds, depth by lightness, one ice-blue accent. From the bottom:
+           Deep (status bar, field insides), Stage (the window), Panel (tiles, the settings panel), Raised (a
+           control's own fill), then Hairline and LineHover for borders. Mod group colors come from the data. -->
+      <Color x:Key="DeepColor">#121316</Color>
+      <Color x:Key="StageColor">#18191C</Color>
+      <Color x:Key="PanelColor">#1F2024</Color>
+      <Color x:Key="RaisedColor">#25272C</Color>
+      <Color x:Key="HairlineColor">#2A2C31</Color>
+      <Color x:Key="LineHoverColor">#3B3E45</Color>
+      <Color x:Key="TextColor">#ECEEF2</Color>
+      <Color x:Key="SecondaryTextColor">#A0A4AD</Color>
+      <Color x:Key="MutedTextColor">#A0A4AD</Color>
+      <Color x:Key="AccentColor">#A9C7FF</Color>
+      <Color x:Key="AccentHoverColor">#C2D7FF</Color>
+      <Color x:Key="AccentPressedColor">#8FB3F5</Color>
+      <Color x:Key="AccentInkColor">#101828</Color>
+      <Color x:Key="AccentDeepColor">#2B3448</Color>
+      <Color x:Key="AccentMutedColor">#3A4766</Color>
+      <Color x:Key="WarningColor">#F2D08A</Color>
+      <Color x:Key="DangerColor">#F29A93</Color>
+      <Color x:Key="SuccessColor">#9AD8A8</Color>
+      <!-- The color the game prints mod lines in when nothing recolors them. -->
+
+      <SolidColorBrush x:Key="DeepBrush" Color="{StaticResource DeepColor}" />
+      <SolidColorBrush x:Key="LineHoverBrush" Color="{StaticResource LineHoverColor}" />
+      <SolidColorBrush x:Key="AccentInkBrush" Color="{StaticResource AccentInkColor}" />
+      <SolidColorBrush x:Key="AccentDeepBrush" Color="{StaticResource AccentDeepColor}" />
+      <SolidColorBrush x:Key="AccentMutedBrush" Color="{StaticResource AccentMutedColor}" />
+      <SolidColorBrush x:Key="StageBrush" Color="{StaticResource StageColor}" />
+      <SolidColorBrush x:Key="PanelBrush" Color="{StaticResource PanelColor}" />
+      <SolidColorBrush x:Key="RaisedBrush" Color="{StaticResource RaisedColor}" />
+      <SolidColorBrush x:Key="HairlineBrush" Color="{StaticResource HairlineColor}" />
+      <SolidColorBrush x:Key="TextBrush" Color="{StaticResource TextColor}" />
+      <SolidColorBrush x:Key="SecondaryTextBrush" Color="{StaticResource SecondaryTextColor}" />
+      <SolidColorBrush x:Key="MutedTextBrush" Color="{StaticResource MutedTextColor}" />
+      <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}" />
+      <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}" />
+      <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}" />
+      <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}" />
+
+      <!-- Fields and drop-downs: the Fluent theme frames them in light grey; here they rest on a hairline, take
+           a lighter line under the pointer and the accent with focus, over the deepest ground. -->
+      <SolidColorBrush x:Key="TextControlBorderBrush" Color="{StaticResource HairlineColor}" />
+      <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="{StaticResource LineHoverColor}" />
+      <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="{StaticResource AccentColor}" />
+      <SolidColorBrush x:Key="TextControlBackground" Color="{StaticResource DeepColor}" />
+      <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="{StaticResource DeepColor}" />
+      <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="{StaticResource DeepColor}" />
+      <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="{StaticResource HairlineColor}" />
+      <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="{StaticResource LineHoverColor}" />
+      <SolidColorBrush x:Key="ComboBoxBorderBrushPressed" Color="{StaticResource AccentColor}" />
+      <SolidColorBrush x:Key="ComboBoxBackground" Color="{StaticResource DeepColor}" />
+      <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="{StaticResource DeepColor}" />
+      <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="{StaticResource DeepColor}" />
+      <SolidColorBrush x:Key="ComboBoxBackgroundBorderBrushFocused" Color="{StaticResource AccentColor}" />
+      <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="{StaticResource StageColor}" />
+      <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="{StaticResource HairlineColor}" />
+      <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver" Color="{StaticResource RaisedColor}" />
+      <SolidColorBrush x:Key="ComboBoxItemBackgroundPressed" Color="{StaticResource DeepColor}" />
+      <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected" Color="{StaticResource AccentDeepColor}" />
+      <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver" Color="{StaticResource AccentDeepColor}" />
+      <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPressed" Color="{StaticResource AccentDeepColor}" />
+      <SolidColorBrush x:Key="ComboBoxItemForegroundSelected" Color="{StaticResource AccentColor}" />
+      <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedPointerOver" Color="{StaticResource AccentColor}" />
+      <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedPressed" Color="{StaticResource AccentColor}" />
+      <SolidColorBrush x:Key="ComboBoxDropDownGlyphForeground" Color="{StaticResource SecondaryTextColor}" />
+      <Thickness x:Key="TextControlBorderThemeThickness">1</Thickness>
+
+      <!-- Floating cards (flyouts, drop-downs) and tooltips: one ground up, a hairline frame. -->
+      <SolidColorBrush x:Key="FlyoutPresenterBackground" Color="{StaticResource StageColor}" />
+      <SolidColorBrush x:Key="FlyoutBorderThemeBrush" Color="{StaticResource HairlineColor}" />
+      <SolidColorBrush x:Key="ToolTipBackground" Color="{StaticResource RaisedColor}" />
+      <SolidColorBrush x:Key="ToolTipBorderBrush" Color="{StaticResource HairlineColor}" />
+      <SolidColorBrush x:Key="ToolTipForeground" Color="{StaticResource TextColor}" />
+
+      <!-- Scroll bars: thin, no track, no arrows, a thumb in the palette's own greys that lightens a little under the pointer. -->
+      <x:Double x:Key="ScrollBarSize">6</x:Double>
+      <Color x:Key="ScrollBarThumbBackgroundColor">#4A4D55</Color>
+      <Color x:Key="ScrollBarPanningThumbBackgroundColor">#5A5E66</Color>
+      <SolidColorBrush x:Key="ScrollBarPanningThumbBackground" Color="#5A5E66" />
+      <SolidColorBrush x:Key="ScrollBarThumbFillPointerOver" Color="#6A6E77" />
+      <SolidColorBrush x:Key="ScrollBarThumbFillPressed" Color="#7E838D" />
+      <SolidColorBrush x:Key="ScrollBarThumbFillDisabled" Color="Transparent" />
+      <SolidColorBrush x:Key="ScrollBarBackground" Color="Transparent" />
+      <SolidColorBrush x:Key="ScrollBarBackgroundPointerOver" Color="Transparent" />
+      <SolidColorBrush x:Key="ScrollBarBorderBrush" Color="Transparent" />
+      <SolidColorBrush x:Key="ScrollBarTrackFill" Color="Transparent" />
+      <SolidColorBrush x:Key="ScrollBarTrackFillPointerOver" Color="Transparent" />
+      <SolidColorBrush x:Key="ScrollBarTrackStroke" Color="Transparent" />
+      <SolidColorBrush x:Key="ScrollBarTrackStrokePointerOver" Color="Transparent" />
+      <SolidColorBrush x:Key="ScrollBarButtonBackground" Color="Transparent" />
+      <SolidColorBrush x:Key="ScrollBarButtonBackgroundPointerOver" Color="Transparent" />
+      <SolidColorBrush x:Key="ScrollBarButtonBackgroundPressed" Color="Transparent" />
+      <SolidColorBrush x:Key="ScrollBarButtonBackgroundDisabled" Color="Transparent" />
+      <SolidColorBrush x:Key="ScrollBarButtonBorderBrush" Color="Transparent" />
+      <SolidColorBrush x:Key="ScrollBarButtonBorderBrushPointerOver" Color="Transparent" />
+      <SolidColorBrush x:Key="ScrollBarButtonBorderBrushPressed" Color="Transparent" />
+      <SolidColorBrush x:Key="ScrollBarButtonBorderBrushDisabled" Color="Transparent" />
+      <SolidColorBrush x:Key="ScrollBarButtonArrowForeground" Color="Transparent" />
+      <SolidColorBrush x:Key="ScrollBarButtonArrowForegroundPointerOver" Color="Transparent" />
+      <SolidColorBrush x:Key="ScrollBarButtonArrowForegroundPressed" Color="Transparent" />
+      <SolidColorBrush x:Key="ScrollBarButtonArrowForegroundDisabled" Color="Transparent" />
+
+      <Thickness x:Key="TextControlBorderThemeThicknessFocused">1</Thickness>
+
+      <FontFamily x:Key="UiFont">Segoe UI Variable Text, Segoe UI, Inter, sans-serif</FontFamily>
+      <FontFamily x:Key="PathFont">Cascadia Mono, Consolas, monospace</FontFamily>
+
+      <!-- Icons: one stroke family, drawn for this app, 16 x 16 unless noted. -->
+      <StreamGeometry x:Key="IconFolder">M2.5,4.5 C2.5,3.95 2.95,3.5 3.5,3.5 L6.6,3.5 L8.1,5 L12.5,5 C13.05,5 13.5,5.45 13.5,6 L13.5,12 C13.5,12.55 13.05,13 12.5,13 L3.5,13 C2.95,13 2.5,12.55 2.5,12 Z</StreamGeometry>
+      <StreamGeometry x:Key="IconRestore">M3.5,6.5 L9.5,6.5 C11.43,6.5 13,8.07 13,10 C13,11.93 11.43,13.5 9.5,13.5 L6.5,13.5 M6,3.5 L3,6.5 L6,9.5</StreamGeometry>
+      <StreamGeometry x:Key="IconClose">M4,4 L12,12 M12,4 L4,12</StreamGeometry>
+      <StreamGeometry x:Key="IconArrowUp">M8,13 L8,3.5 M4,7.5 L8,3.5 L12,7.5</StreamGeometry>
+      <StreamGeometry x:Key="IconTrash">M3,4.5 L13,4.5 M6.5,4.5 L6.5,3 L9.5,3 L9.5,4.5 M4.5,4.5 L5,13 L11,13 L11.5,4.5</StreamGeometry>
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Dark"
+                               Accent="#A9C7FF"
+                               RegionColor="#18191C"
+                               AltHigh="#18191C"
+                               ChromeMediumLow="#1F2024"
+                               ChromeMedium="#25272C"
+                               ChromeLow="#1F2024"
+                               BaseHigh="#ECEEF2"
+                               BaseMediumHigh="#C9CCD3"
+                               BaseMedium="#A0A4AD"
+                               ErrorText="#F29A93" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <StyleInclude Source="avares://Avalonia.Controls.ColorPicker/Themes/Fluent/Fluent.xaml" />
+    <StyleInclude Source="avares://ExileNah/Styles/Theme.axaml" />
+  </Application.Styles>
+</Application>

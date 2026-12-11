@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ExileNah.Core/ExileNah.Core.csproj" />
+  <Project Path="ExileNah.Shell/ExileNah.Shell.csproj" />
+  <Project Path="ExileNah.Tests/ExileNah.Tests.csproj" />
+  <Project Path="ExileNah.Tools/ModCatalogGen/ModCatalogGen.csproj" />
+</Solution>

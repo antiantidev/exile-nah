@@ -1,8 +1,8 @@
 using System.Text;
 using System.Buffers.Binary;
 using BCnEncoder.Decoder;
-using PoeRedux.Data;
-using PoeRedux.Services;
+using ExileNah.Data;
+using ExileNah.Services;
 using LibBundle3;
 using LibBundledGGPK3;
 using BundleIndex = LibBundle3.Index;
